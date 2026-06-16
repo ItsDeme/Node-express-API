@@ -79,5 +79,22 @@ module.exports = {
         } catch (error) {
             res.status(500).json({ error });
         }
+    },
+    getActiveUsers: async (req, res) => {
+        try {
+
+            const users = await UserModel.find(
+                { status: 'active' },
+                {
+                    name: 1,
+                    email: 1
+                }
+            );
+
+            res.json(users);
+
+        } catch (error) {
+            res.status(500).json(error);
+        }
     }
 }

@@ -5,5 +5,5 @@ const UserService = require('../services/user.service');
 
 router.post('/register', UserService.register);
 router.post('/login', UserService.login);
-
+router.get('/active', UserService.getActiveUsers);
 module.exports = router;
